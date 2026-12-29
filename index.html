@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>FGC-IA — OTC Trading Assistant</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--txt:#edf3ff;--muted:#9aacc6;--green:#22c58b;--red:#ff647c;--gold:#f4bd50;--blue:#6da8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#142847 0,transparent 35%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px max(18px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0b1220e8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.5px}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#22c58b);display:grid;place-items:center;font-weight:900}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted)}main{max-width:1180px;margin:auto;padding:24px 18px 50px}
+h1{font-size:27px;margin:0 0 5px}h2{font-size:17px;margin:0 0 15px}.sub{color:var(--muted);margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.card,.panel{background:linear-gradient(180deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:16px;padding:17px}.metric{color:var(--muted);font-size:12px}.value{font-size:25px;font-weight:800;margin-top:7px}.small{font-size:12px;color:var(--muted);line-height:1.5}
+.columns{display:grid;grid-template-columns:1.25fr .75fr;gap:15px}.panel{margin-bottom:15px}.signal{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-radius:13px;background:#0c1627;border:1px solid var(--line)}.wait{font-size:25px;font-weight:900;color:var(--gold);letter-spacing:1px}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input,select{width:100%;background:#0b1525;border:1px solid #31435f;color:var(--txt);border-radius:10px;padding:11px 12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--blue)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checks{display:flex;flex-wrap:wrap;gap:8px}.check{display:flex;align-items:center;gap:7px;background:#0b1525;border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:var(--txt)}.check input{width:auto;accent-color:var(--green)}
+button{border:0;border-radius:11px;padding:11px 15px;font-weight:750;cursor:pointer;font:inherit}.primary{background:var(--green);color:#071a16}.secondary{background:#243754;color:var(--txt);border:1px solid #3a5275}.danger{background:#421e2b;color:#ffdce2;border:1px solid #793348}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.status{font-size:13px;color:var(--gold);margin-top:12px;line-height:1.5}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:600}.empty{text-align:center;color:var(--muted);padding:22px 8px}.notice{border:1px solid #66502b;background:#2a2417;color:#f8d995;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;margin:15px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}header{padding:13px 16px}.pill{font-size:10px}}
+@media(max-width:420px){.row{grid-template-columns:1fr}.value{font-size:22px}main{padding:20px 13px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">FG</div><div>FGC-IA<div class="small">OTC SIGNAL ASSISTANT</div></div></div><div class="pill">● Mòd sekirite · Demo koòdone</div></header>
+<main>
+<h1>Tablodbò FGC-IA</h1><p class="sub">Analiz OTC, paramèt risk ak kontwòl bot la.</p>
+<div class="notice"><b>Enpòtan:</b> Pa gen koneksyon live Pocket Option nan vèsyon sa a. Pa gen okenn pri oswa siyal reyèl k ap pwodwi. Koneksyon ak egzekisyon ap rete dezaktive jiskaske yon API/metòd ofisyèl verifye.</div>
+<div class="grid">
+ <div class="card"><div class="metric">PAYOUT MINIMÒM</div><div class="value">92%</div><div class="small">Filtè obligatwa</div></div>
+ <div class="card"><div class="metric">KAPITAL MINIMÒM</div><div class="value">$1</div><div class="small">Montan itilizatè a chwazi</div></div>
+ <div class="card"><div class="metric">TIMEFRAME</div><div class="value">1–5 min</div><div class="small">1, 2, 3 oswa 5 minit</div></div>
+ <div class="card"><div class="metric">MARTINGALE</div><div class="value">1× · 2× · 4×</div><div class="small">Miltipliye pa 2 · 3 tantativ max</div></div>
+</div>
+<div class="columns">
+<section>
+ <div class="panel"><h2>Siyal aktyèl</h2><div class="signal"><div><div class="small">ETA SIYAL</div><div class="wait" id="signal">WAIT</div><div class="small" id="signalNote">Ap tann yon sous done OTC verifye.</div></div><div class="pill" id="botState">BOT STOPPED</div></div>
+ <div class="buttons"><button class="primary" id="start">Kòmanse analiz</button><button class="danger" id="stop">STOP BOT</button></div><div class="status" id="status">Eskanè a poko konekte ak okenn sous pri.</div></div>
+ <div class="panel"><h2>Pè OTC</h2><p class="small">Lis pè yo dwe soti nan yon sous done otorize. Pa gen pè ki pral parèt kòm disponib san verifikasyon.</p><table class="table"><thead><tr><th>Pè</th><th>Payout</th><th>Eta</th></tr></thead><tbody><tr><td colspan="3" class="empty">Pa gen done OTC an dirèk</td></tr></tbody></table></div>
+ <div class="panel"><h2>Istoryik rezilta</h2><table class="table"><thead><tr><th>Dat</th><th>Rezilta</th><th>Detay</th></tr></thead><tbody id="history"><tr><td colspan="3" class="empty">Pa gen rezilta anrejistre.</td></tr></tbody></table></div>
+</section>
+<aside>
+ <div class="panel"><h2>Paramèt analiz</h2>
+ <label>Timeframe pou analize</label><div class="checks">
+ <label class="check"><input type="checkbox" name="tf" value="1" checked> 1 min</label><label class="check"><input type="checkbox" name="tf" value="2" checked> 2 min</label><label class="check"><input type="checkbox" name="tf" value="3" checked> 3 min</label><label class="check"><input type="checkbox" name="tf" value="5" checked> 5 min</label></div>
+ <label>Payout minimòm (%)</label><input type="number" value="92" min="92" id="payout">
+ <label>Alèt davans</label><input value="10 segonn" disabled>
+ </div>
+ <div class="panel"><h2>Jesyon kapital ak risk</h2>
+ <div class="row"><div><label>Kapital / premye antre ($)</label><input type="number" id="capital" min="1" step=".01" value="1"></div><div><label>Limit pèt chak jou ($)</label><input type="number" id="loss" min=".01" step=".01" placeholder="Itilizatè fikse"></div></div>
+ <label>Martingale</label><input value="1× → 2× → 4× (×2 sèlman)" disabled>
+ <label>Maksimòm tantativ</label><input value="3" disabled>
+ <p class="small">Limit pèt la se chwa itilizatè a. Mete yon montan pou fikse pwòp limit ou. Pa gen tranzaksyon otomatik nan vèsyon sa a.</p>
+ <button class="secondary" id="save">Sove paramèt yo</button><div class="status" id="saveStatus"></div>
+ </div>
+ <div class="panel"><h2>Koneksyon kont</h2><label>Platfòm</label><input value="Pocket Option" disabled><label>Kont</label><select id="account"><option>Demo</option><option>Real (pa konekte)</option></select><p class="small">Pa antre modpas oswa kle kont ou nan paj demonstrasyon sa a. Entegrasyon an poko verifye.</p><button class="secondary" disabled>API / Konekte — pa disponib</button></div>
+</aside>
+</div>
+<footer>FGC-IA · Entèfas pwototip · Pa yon sèvis envestisman ni yon koneksyon komès an dirèk.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let running=false;
+function stopBot(msg="Bot la kanpe."){
+ running=false;$("botState").textContent="BOT STOPPED";$("signal").textContent="WAIT";
+ $("signalNote").textContent="Pa gen siyal aktif."; $("status").textContent=msg;
+}
+$("start").addEventListener("click",()=>{
+ running=false;$("botState").textContent="WAITING FOR DATA";$("signal").textContent="WAIT";
+ $("signalNote").textContent="Pa gen siyal: sous done OTC pa konekte.";
+ $("status").textContent="Analiz live pa ka kòmanse san yon sous pri OTC otorize. Pa gen BUY/SELL ki pral envante.";
+});
+$("stop").addEventListener("click",()=>stopBot("STOP BOT aktive. Pa gen okenn lòd k ap egzekite."));
+$("save").addEventListener("click",()=>{
+ const cap=Number($("capital").value),loss=Number($("loss").value),pay=Number($("payout").value);
+ if(!Number.isFinite(cap)||cap<1){$("saveStatus").textContent="Kapital la dwe omwen $1.";return;}
+ if(!Number.isFinite(loss)||loss<=0){$("saveStatus").textContent="Antre pwòp limit pèt chak jou ou, pi gran pase $0.";return;}
+ if(!Number.isFinite(pay)||pay<92){$("saveStatus").textContent="Payout minimòm pa kapab pi ba pase 92%.";return;}
+ const tfs=[...document.querySelectorAll('input[name="tf"]:checked')].map(x=>x.value);
+ if(!tfs.length){$("saveStatus").textContent="Chwazi omwen yon timeframe.";return;}
+ $("saveStatus").textContent=`Paramèt valide: kapital $${cap.toFixed(2)}, limit pèt $${loss.toFixed(2)}, payout ${pay}%, timeframe ${tfs.join(", ")} min. (Yo pa konekte ak yon kont komès.)`;
+});
+</script>
+</body></html>
